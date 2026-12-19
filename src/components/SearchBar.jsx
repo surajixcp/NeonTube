@@ -1,17 +1,19 @@
+'use client';
+
 import React, { useState } from 'react';
-import { useNavigate } from "react-router-dom";
+import { useRouter } from 'next/navigation';
 import { Paper, IconButton } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
 
 const SearchBar = () => {
   const [searchTerm, setSearchTerm] = useState('');
-  const navigate = useNavigate();
+  const router = useRouter();
 
-  const onhandleSubmit = (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
 
     if (searchTerm) {
-      navigate(`/search/${searchTerm}`);
+      router.push(`/search/${encodeURIComponent(searchTerm)}`);
 
       setSearchTerm('');
     }
@@ -19,23 +21,26 @@ const SearchBar = () => {
 
   return (
     <Paper
-      component='form'
-      onSubmit={onhandleSubmit}
+      component="form"
+      onSubmit={handleSubmit}
       sx={{
         borderRadius: 20,
-        border: '1px solid #e3e3e3',
+        border: '1px solid #12384a',
         pl: 2,
-        boxShadow: 'none',
+        boxShadow: '0 0 10px rgba(0,229,255,0.08)',
         mr: { sm: 5 },
+        backgroundColor: '#0a1628',
+        display: 'flex',
+        alignItems: 'center',
       }}
     >
       <input
-        className='search-bar'
-        placeholder='Search...'
+        className="search-bar"
+        placeholder="Search..."
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
       />
-      <IconButton type='submit' sx={{ p: '10px', color: 'red' }} aria-label='search'>
+      <IconButton type="submit" sx={{ p: '10px', color: '#00e5ff' }} aria-label="search">
         <SearchIcon />
       </IconButton>
     </Paper>

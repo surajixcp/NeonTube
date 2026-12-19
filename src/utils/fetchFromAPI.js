@@ -1,19 +1,20 @@
 import axios from 'axios';
 
-export const BASE_URL = 'https://youtube-v31.p.rapidapi.com';
+export const fetchFromAPI = async (url, body) => {
+  try {
+    const request = body
+      ? axios.post(`/api/youtube/${url}`, body)
+      : axios.get(`/api/youtube/${url}`);
+    const { data } = await request;
 
-const options = {
-  params: {
-    maxResults: 50,
-  },
-  headers: {
-    'X-RapidAPI-Key': process.env.REACT_APP_RAPID_API_KEY,
-    'X-RapidAPI-Host': 'youtube-v31.p.rapidapi.com',
-  },
-};
+    return data;
+  } catch (error) {
+    const message =
+      error.response?.data?.error ||
+      error.response?.data?.message ||
+      error.message ||
+      'Something went wrong while fetching data.';
 
-export const fetchFromAPI = async (url) => {
-  const { data } = await axios.get(`${BASE_URL}/${url}`, options);
-
-  return data;
+    throw new Error(message);
+  }
 };

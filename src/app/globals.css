@@ -3,11 +3,12 @@ body {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  background-color: #050b14;
 }
 
 a {
   text-decoration: none;
-  color: black;
+  color: inherit;
 }
 
 ::-webkit-scrollbar {
@@ -16,7 +17,7 @@ a {
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: rgb(114, 113, 113);
+  background-color: #00bcd4;
   border-radius: 10px;
   height: 200px;
 }
@@ -26,12 +27,13 @@ a {
 }
 
 .category-btn:hover {
-  background-color: #FC1503 !important;
-  color: white !important;
+  background-color: #00e5ff !important;
+  color: #001014 !important;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.6);
 }
 
-.category-btn:hover span{
-  color: white !important;
+.category-btn:hover span {
+  color: #001014 !important;
 }
 
 .react-player {
@@ -39,19 +41,26 @@ a {
   width: 100% !important;
 }
 
-.search-bar{
-  border:none;
-  outline:none;
-  width:350px;
+.search-bar {
+  border: none;
+  outline: none;
+  width: 350px;
+  background: transparent;
+  color: #e6faff;
+  font-size: 15px;
 }
 
-.category-btn{
+.search-bar::placeholder {
+  color: #6f9fb0;
+}
+
+.category-btn {
   font-weight: bold !important;
   text-transform: capitalize;
   display: flex;
   align-items: center;
-  justify-content: start;
-  cursor:pointer;
+  justify-content: flex-start;
+  cursor: pointer;
   background: transparent;
   outline: none;
   border: none;
@@ -63,14 +72,14 @@ a {
 }
 
 @media screen and (max-width: 900px) {
-  .category-btn{
+  .category-btn {
     margin: 10px;
   }
 }
 
-@media screen and (max-width:800px){
-  .copyright{
-    display:none !important;
+@media screen and (max-width: 800px) {
+  .copyright {
+    display: none !important;
   }
 }
 
@@ -82,7 +91,7 @@ a {
   .react-player {
     height: 45vh !important;
   }
-  .search-bar{
-    width:200px;
+  .search-bar {
+    width: 200px;
   }
 }
